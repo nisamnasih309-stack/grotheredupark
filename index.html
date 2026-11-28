@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grow Together | Website Under Development</title>
 <style>
+  /* TT Commons Bold (embedded) */
+  @font-face {
+    font-family: "TT Commons";
+    src: url(data:font/otf;base64,PASTE_FONT_DATA_HERE) format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  /* TT Commons Expanded Medium (embedded) */
+  @font-face {
+    font-family: "TT Commons Expanded";
+    src: url(data:font/otf;base64,PASTE_FONT_DATA_HERE) format("opentype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
@@ -20,7 +37,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: "Montserrat", "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "TT Commons", "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -31,23 +48,23 @@
   }
   .wrap { max-width: 720px; }
 
-  /* logo: outline draws itself, then fills in */
+  /* logo: outline draws itself, then fills in (the only animation on the page) */
   .logo-wrap {
-    width: 190px;
-    height: 70px;
+    width: 140px;
     margin: 0 auto 36px;
     cursor: pointer;
   }
   .logo {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     overflow: visible;
   }
   .logo .mark {
     fill: var(--green);
     fill-opacity: 0;
     stroke: var(--green-soft);
-    stroke-width: 6;
+    stroke-width: 20;
     stroke-linejoin: round;
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
@@ -55,136 +72,48 @@
       draw 2s cubic-bezier(.5,0,.2,1) .2s forwards,
       fill 1s ease 1.9s forwards;
   }
-  /* tap or click: replay the whole drawing */
+  /* tap or click: replay the drawing */
   .logo.replay .mark {
     animation:
       draw 1.6s cubic-bezier(.5,0,.2,1) forwards,
       fill .8s ease 1.4s forwards;
   }
-  /* hover: the mark brightens */
-  .logo-wrap:hover .mark { fill: var(--green-soft); }
-  .logo-wrap { transition: transform .3s ease; }
-  .logo-wrap:active { transform: scale(.94); }
 
   h1 {
+    font-family: "TT Commons Expanded", "TT Commons", system-ui, sans-serif;
     font-size: clamp(2.2rem, 7vw, 3.8rem);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -.01em;
     line-height: 1.1;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: fadeUp .9s ease 1.2s forwards;
   }
 
   .sub {
     margin-top: 18px;
+    font-family: "TT Commons Expanded", "TT Commons", system-ui, sans-serif;
     font-size: clamp(1rem, 2.6vw, 1.25rem);
-    font-weight: 300;
+    font-weight: 500;
     color: var(--green);
-    opacity: 0;
-    animation: fadeUp .9s ease 1.6s forwards;
   }
-  .sub .dots span { opacity: .2; animation: blink 1.4s infinite; }
-  .sub .dots span:nth-child(2) { animation-delay: .2s; }
-  .sub .dots span:nth-child(3) { animation-delay: .4s; }
-
-  .progress {
-    margin: 40px auto 0;
-    width: min(320px, 80vw);
-    opacity: 0;
-    animation: fadeUp .9s ease 2s forwards;
-  }
-  .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: .8rem;
-    color: #9fd8c2;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .track {
-    height: 6px;
-    border-radius: 6px;
-    background: rgba(255,255,255,.12);
-    overflow: hidden;
-    position: relative;
-  }
-  .fill {
-    position: absolute;
-    inset: 0;
-    width: 0;
-    border-radius: 6px;
-    background: linear-gradient(90deg, #14a36b, var(--green), var(--green-soft));
-    box-shadow: 0 0 12px rgba(43,182,115,.7);
-    animation: load 4s cubic-bezier(.3,.1,.3,1) 2.2s infinite;
-  }
-
-  .blocks {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 28px;
-    opacity: 0;
-    animation: fadeUp .9s ease 2.4s forwards;
-  }
-  .blocks i {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    background: rgba(255,255,255,.15);
-    animation: lit 2.4s ease-in-out infinite;
-  }
-  .blocks i:nth-child(2) { animation-delay: .3s; }
-  .blocks i:nth-child(3) { animation-delay: .6s; }
-  .blocks i:nth-child(4) { animation-delay: .9s; }
-  .blocks i:nth-child(5) { animation-delay: 1.2s; }
 
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fill { to { fill-opacity: 1; } }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes blink {
-    0%, 100% { opacity: .2; }
-    50%      { opacity: 1; }
-  }
-  @keyframes load {
-    0%   { width: 0; }
-    70%  { width: 100%; }
-    100% { width: 100%; opacity: 0; }
-  }
-  @keyframes lit {
-    0%, 100% { background: rgba(255,255,255,.15); }
-    30%      { background: var(--green); box-shadow: 0 0 8px rgba(43,182,115,.8); }
-  }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
-    .logo .mark { stroke-dashoffset: 0; fill-opacity: 1; }
-    .fill { width: 60%; }
+    .logo .mark { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
   }
 </style>
 </head>
 <body>
   <main class="wrap">
     <div class="logo-wrap" id="logoWrap">
-      <svg class="logo" id="logo" viewBox="360 760 1215 450" aria-label="Grow Together logo">
-        <path class="mark" pathLength="100" d="M368 849 Q490 795 616 771 L962 1106 L1313 771 Q1440 800 1565 843 L1240 1170 Q962 1100 692 1196 Z"/>
+      <svg class="logo" id="logo" viewBox="857 1762 2783 972" aria-label="Grow Together logo">
+        <path class="mark" pathLength="100" d="M3639,1965 L3347,1847 L3058,1762 L2242,2578 L1433,1770 L1140,1860 L857,1978 L1613,2733 L1910,2666 L2224,2639 L2392,2641 L2569,2656 L2885,2719 Z"/>
       </svg>
     </div>
 
     <h1>Grow Together</h1>
 
-    <p class="sub">Our Website is Under Development. Stay Tuned<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
-
-    <div class="progress" aria-hidden="true">
-      <div class="progress-meta"><span>Building</span><span>In progress</span></div>
-      <div class="track"><div class="fill"></div></div>
-    </div>
-
-    <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="sub">Our Website is Under Development. Stay Tuned.</p>
   </main>
 <script>
 (function () {
